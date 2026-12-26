@@ -6,6 +6,7 @@ import {
   DEMO_AUTOMATIONS,
   DEMO_CAMPAIGNS,
   DEMO_FOLLOWUPS,
+  DEMO_LEAD_ACTIVITIES,
   DEMO_LEADS,
 } from "@/data/demo/mock-data";
 import {
@@ -17,6 +18,7 @@ import {
   Campaign,
   FollowUpTask,
   Lead,
+  LeadActivity,
 } from "@/types/domain";
 
 /**
@@ -27,6 +29,7 @@ import {
 export interface AgentWorkspaceSnapshot {
   agent: AgentProfile;
   leads: Lead[];
+  leadActivities: LeadActivity[];
   campaigns: Campaign[];
   followUps: FollowUpTask[];
   automations: AutomationRule[];
@@ -40,6 +43,7 @@ export function getAgentWorkspaceSnapshot(
   return {
     agent: DEMO_AGENT,
     leads: DEMO_LEADS.filter((item) => item.agentId === agentId),
+    leadActivities: DEMO_LEAD_ACTIVITIES.filter((item) => item.agentId === agentId),
     campaigns: DEMO_CAMPAIGNS.filter((item) => item.agentId === agentId),
     followUps: DEMO_FOLLOWUPS.filter((item) => item.agentId === agentId),
     automations: DEMO_AUTOMATIONS.filter((item) => item.agentId === agentId),

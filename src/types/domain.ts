@@ -1,6 +1,40 @@
-export type AgentRole = "agent" | "team_lead" | "super_admin";
+import type {
+  CampaignManagementMode,
+  CampaignStatus,
+  LeadDeliveryMode,
+  LeadNotificationChannel,
+} from "@/modules/smart-leads/types";
+import type { SubscriptionTier } from "@/modules/platform/types";
 
-export type SubscriptionTier = "starter" | "pro" | "enterprise";
+export type {
+  AdminPermissions,
+  ModuleEntitlement,
+  Organization,
+  OrganizationMembership,
+  PlatformModuleKey,
+  PlatformUserRole,
+  SubscriptionTier,
+} from "@/modules/platform/types";
+export type {
+  CampaignConfiguration,
+  CampaignManagementMode,
+  CampaignStatus,
+  LeadDeliveryMode,
+  LeadNotificationChannel,
+} from "@/modules/smart-leads/types";
+export type {
+  MediaAsset,
+  MediaAssetRole,
+  MediaRequest,
+  MediaRequestStatus,
+} from "@/modules/media/types";
+export type {
+  WorkflowActionType,
+  WorkflowDefinition,
+  WorkflowTriggerType,
+} from "@/modules/automation/types";
+
+export type AgentRole = "agent" | "team_lead" | "super_admin";
 
 export interface AgentProfile {
   id: string;
@@ -36,6 +70,7 @@ export interface Lead {
   id: string;
   /** Propiedad estricta por agente para aislamiento multi-tenant / RLS en Supabase */
   agentId: string;
+  assignedAgentName: string;
   fullName: string;
   company: string;
   email: string;
@@ -54,7 +89,31 @@ export interface Lead {
   isDemo: true;
 }
 
-export type CampaignStatus = "activa" | "pausada" | "borrador" | "finalizada";
+export type LeadActivityType =
+  | "nota"
+  | "llamada"
+  | "seguimiento"
+  | "cambio_estado"
+  | "creacion"
+  | "edicion";
+
+export type LeadActivityStatus = "completado" | "pendiente";
+
+export interface LeadActivity {
+  id: string;
+  agentId: string;
+  leadId: string;
+  type: LeadActivityType;
+  title: string;
+  description: string;
+  status: LeadActivityStatus;
+  createdAt: string;
+  scheduledFor?: string;
+  durationMinutes?: number;
+  outcome?: string;
+  createdBy: string;
+  isDemo: true;
+}
 
 export interface Campaign {
   id: string;
@@ -62,7 +121,18 @@ export interface Campaign {
   name: string;
   channelLabel: string;
   status: CampaignStatus;
+  managementMode: CampaignManagementMode;
+  deliveryMode: LeadDeliveryMode;
+  notificationPreference: LeadNotificationChannel;
+  leadDestinationPlaceholder: string;
+  leadRecipientPlaceholder: string;
+  objective: string;
+  targetAudience: string;
+  geographicArea: string;
+  /** Presupuesto publicitario pagado directamente por el cliente a Meta */
   budget: number;
+  /** Honorarios de servicio de QIUEX (separados del gasto publicitario en Meta) */
+  qiuexServiceFee: number;
   spent: number;
   leadsCount: number;
   qualifiedCount: number;
@@ -70,6 +140,7 @@ export interface Campaign {
   roiEstimate: number;
   startDate: string;
   endDate?: string;
+  internalNotes?: string;
   isDemo: true;
 }
 

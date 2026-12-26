@@ -44,25 +44,31 @@ export default function ConfiguracionPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
-            <div>
+            <div className="min-w-0">
               <p className="text-xs text-slate-400">Nombre completo</p>
-              <p className="mt-1 font-medium text-white">{agent.fullName}</p>
+              <p className="mt-1 truncate font-medium text-white">
+                {agent.fullName}
+              </p>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-xs text-slate-400">Correo electrónico</p>
-              <p className="mt-1 font-medium text-white">{agent.email}</p>
+              <p className="mt-1 break-all font-medium text-white">
+                {agent.email}
+              </p>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-xs text-slate-400">Agencia / Espacio</p>
-              <p className="mt-1 font-medium text-white">{agent.agencyName}</p>
+              <p className="mt-1 truncate font-medium text-white">
+                {agent.agencyName}
+              </p>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-xs text-slate-400">Zona horaria</p>
               <p className="mt-1 font-medium text-white">{agent.timezone}</p>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-xs text-slate-400">ID de aislamiento (agentId)</p>
-              <p className="mt-1 font-mono text-xs text-violet-300">
+              <p className="mt-1 break-all font-mono text-xs text-violet-300">
                 {agent.id}
               </p>
             </div>

@@ -1,6 +1,9 @@
 import type { BadgeVariant } from "@/components/ui/badge";
 import type {
+  CampaignManagementMode,
   CampaignStatus,
+  LeadDeliveryMode,
+  LeadNotificationChannel,
   LeadPriority,
   LeadSource,
   LeadStatus,
@@ -58,8 +61,33 @@ export const CAMPAIGN_STATUS_META: Record<
   CampaignStatus,
   { label: string; variant: BadgeVariant }
 > = {
+  borrador: { label: "Borrador", variant: "neutral" },
+  pendiente_aprobacion: { label: "Pendiente de aprobación", variant: "amber" },
+  lista_publicar: { label: "Lista para publicar", variant: "sky" },
   activa: { label: "Activa", variant: "emerald" },
   pausada: { label: "Pausada", variant: "amber" },
-  borrador: { label: "Borrador", variant: "neutral" },
-  finalizada: { label: "Finalizada", variant: "sky" },
+  finalizada: { label: "Finalizada", variant: "violet" },
+};
+
+export const CAMPAIGN_MANAGEMENT_MODE_LABELS: Record<
+  CampaignManagementMode,
+  string
+> = {
+  qiuex_managed: "Gestionada por QIUEX",
+  meta_ads_manager_client: "Meta Ads Manager del cliente (Supervisión QIUEX)",
+};
+
+export const LEAD_DELIVERY_MODE_LABELS: Record<LeadDeliveryMode, string> = {
+  direct_to_client: "Entrega directa al cliente (sin CRM/IA obligatorio)",
+  smart_leads_crm: "QIUEX Smart Leads CRM (gestión centralizada)",
+};
+
+export const NOTIFICATION_CHANNEL_LABELS: Record<
+  LeadNotificationChannel,
+  string
+> = {
+  email: "Correo electrónico",
+  whatsapp: "WhatsApp (futuro)",
+  both: "Correo y WhatsApp",
+  none: "Sin notificaciones",
 };

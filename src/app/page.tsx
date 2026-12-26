@@ -1,18 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Award,
   Bot,
   CheckCircle2,
   Circle,
-  Megaphone,
   PhoneCall,
+  Sparkles,
+  Target,
   TrendingUp,
+  UserPlus,
   Users,
-  Wallet,
 } from "lucide-react";
+import { LeadDetailModal } from "@/components/leads/lead-detail-modal";
 import { Badge } from "@/components/ui/badge";
 import { Card, SectionHeader, StatCard } from "@/components/ui/card";
 import { useWorkspace } from "@/context/workspace-context";
@@ -31,22 +34,17 @@ export default function DashboardPage() {
     campaigns,
     followUps,
     aiSuggestions,
-    analytics,
+    liveMetrics,
     toggleFollowUpComplete,
   } = useWorkspace();
 
-  const totalPipelineValue = leads
-    .filter((l) => l.status !== "cerrado_perdido")
-    .reduce((acc, l) => acc + l.estimatedValue, 0);
-
-  const pendingFollowUps = followUps.filter((f) => f.status !== "completado");
-  const activeCampaigns = campaigns.filter((c) => c.status === "activa");
+  const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
 
   return (
     <div className="space-y-6">
       <SectionHeader
         title={`Bienvenido, ${agent.fullName}`}
-        description="Resumen operativo privado de tus leads, campañas activas y próximos seguimientos."
+        description="Resumen operativo en tiempo real basado en los datos de demostración de tu cartera."
         actions={
           <Link
             href="/leads"
@@ -58,35 +56,45 @@ export default function DashboardPage() {
         }
       />
 
-      {/* KPIs */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {/* Live Pipeline Indicators synced with Leads & CRM */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <StatCard
-          label="Leads en Cartera (Demo)"
-          value={leads.length}
-          sublabel={`${leads.filter((l) => l.status === "nuevo").length} nuevos sin contactar`}
-          trend="+18% vs mes ant."
+          label="Total Leads"
+          value={liveMetrics.totalLeads}
+          sublabel={formatCurrency(liveMetrics.pipelineValue)}
           icon={Users}
           highlight
         />
         <StatCard
-          label="Valor en Pipeline"
-          value={formatCurrency(totalPipelineValue)}
-          sublabel="Estimación de oportunidades activas"
-          trend={`${analytics.conversionRate}% conv.`}
-          icon={Wallet}
+          label="Nuevos"
+          value={liveMetrics.newLeads}
+          sublabel="Sin primer contacto"
+          icon={UserPlus}
         />
         <StatCard
-          label="Seguimientos Pendientes"
-          value={pendingFollowUps.length}
-          sublabel="Llamadas y tareas programadas"
+          label="Contactados"
+          value={liveMetrics.contactedLeads}
+          sublabel="En conversación"
           icon={PhoneCall}
         />
         <StatCard
-          label="Campañas Activas"
-          value={activeCampaigns.length}
-          sublabel={`${campaigns.length} campañas totales en cuenta`}
-          trend="Demo"
-          icon={Megaphone}
+          label="Calificados"
+          value={liveMetrics.qualifiedLeads}
+          sublabel="Oportunidad válida"
+          icon={Sparkles}
+        />
+        <StatCard
+          label="Ganados"
+          value={liveMetrics.wonLeads}
+          sublabel="Cerrado ganado"
+          icon={Award}
+        />
+        <StatCard
+          label="Conversión"
+          value={`${liveMetrics.conversionRate}%`}
+          sublabel="Calificado+ / Total"
+          icon={Target}
+          highlight
         />
       </div>
 
@@ -100,7 +108,7 @@ export default function DashboardPage() {
                 Leads Recientes
               </h2>
               <p className="text-xs text-slate-400">
-                Últimos contactos privados asignados a tu cuenta
+                Haz clic en un lead para abrir su ficha e historial
               </p>
             </div>
             <Link
@@ -116,9 +124,11 @@ export default function DashboardPage() {
               const statusMeta = LEAD_STATUS_META[lead.status];
               const priorityMeta = LEAD_PRIORITY_META[lead.priority];
               return (
-                <div
+                <button
                   key={lead.id}
-                  className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+                  type="button"
+                  onClick={() => setSelectedLeadId(lead.id)}
+                  className="flex w-full flex-col gap-3 py-3.5 text-left transition hover:bg-white/[0.02] sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -142,7 +152,7 @@ export default function DashboardPage() {
                       {formatShortDate(lead.createdAt)}
                     </span>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -210,7 +220,7 @@ export default function DashboardPage() {
                 Próximos Seguimientos y Llamadas
               </h2>
               <p className="text-xs text-slate-400">
-                Marca tareas completadas en tu sesión de demostración
+                Sincronizado con las tareas creadas desde cada lead
               </p>
             </div>
             <Link
@@ -222,7 +232,7 @@ export default function DashboardPage() {
           </div>
 
           <div className="mt-4 space-y-2.5">
-            {followUps.map((task) => {
+            {followUps.slice(0, 5).map((task) => {
               const isDone = task.status === "completado";
               return (
                 <button
@@ -308,6 +318,11 @@ export default function DashboardPage() {
           </div>
         </Card>
       </div>
+
+      <LeadDetailModal
+        leadId={selectedLeadId}
+        onClose={() => setSelectedLeadId(null)}
+      />
     </div>
   );
 }
