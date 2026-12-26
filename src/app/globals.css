@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050508;
+  --foreground: #f8fafc;
+  --surface: #0b0b12;
+  --surface-elevated: #12121d;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-violet: rgba(139, 92, 246, 0.28);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Fondo sutil tecnológico con halo violeta */
+.qiuex-bg-mesh {
+  background-color: #050508;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(124, 58, 237, 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(168, 85, 247, 0.09), transparent 70%);
+}
+
+.qiuex-card {
+  background: linear-gradient(180deg, rgba(18, 18, 29, 0.92) 0%, rgba(11, 11, 18, 0.96) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+}
+
+.qiuex-card-violet {
+  background: linear-gradient(160deg, rgba(124, 58, 237, 0.16) 0%, rgba(15, 15, 24, 0.96) 65%);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  box-shadow: 0 12px 36px -12px rgba(124, 58, 237, 0.25);
+}
+
+.qiuex-gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #ddd6fe 45%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.qiuex-gradient-btn {
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 55%, #6366f1 100%);
+  box-shadow: 0 8px 24px -6px rgba(124, 58, 237, 0.55);
+}
+
+.qiuex-gradient-btn:hover {
+  background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 55%, #818cf8 100%);
+}
+
+/* Scrollbar discreto */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07070c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.6);
+}
